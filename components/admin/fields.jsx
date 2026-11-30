@@ -162,6 +162,87 @@ export function Field({ field, value, onChange }) {
     );
   }
 
+  if (field.type === "cta") {
+    const current = value ?? { label: "", href: "" };
+    return (
+      <div className="grid grid-cols-2 gap-3">
+        <input
+          type="text"
+          value={current.label ?? ""}
+          onChange={(e) => onChange({ ...current, label: e.target.value })}
+          placeholder="Label"
+          className="field-line !py-2 text-[14px]"
+          aria-label={`${field.label} label`}
+        />
+        <input
+          type="text"
+          value={current.href ?? ""}
+          onChange={(e) => onChange({ ...current, href: e.target.value })}
+          placeholder="#contact"
+          className="field-line !py-2 text-[14px]"
+          aria-label={`${field.label} link`}
+        />
+      </div>
+    );
+  }
+
+  if (field.type === "pairs") {
+    const rows = Array.isArray(value) ? value : [];
+    const [first, second] = field.columns;
+
+    return (
+      <div className="space-y-2">
+        {rows.map((row, index) => (
+          <div key={index} className="flex items-center gap-2">
+            <input
+              type="text"
+              value={row[first] ?? ""}
+              onChange={(e) => {
+                const next = rows.map((r, i) =>
+                  i === index ? { ...r, [first]: e.target.value } : r
+                );
+                onChange(next);
+              }}
+              placeholder={first}
+              className="field-line !py-1.5 text-[13px]"
+              aria-label={`${field.label} ${first}`}
+            />
+            <input
+              type="text"
+              value={row[second] ?? ""}
+              onChange={(e) => {
+                const next = rows.map((r, i) =>
+                  i === index ? { ...r, [second]: e.target.value } : r
+                );
+                onChange(next);
+              }}
+              placeholder={second}
+              className="field-line !py-1.5 text-[13px]"
+              aria-label={`${field.label} ${second}`}
+            />
+            <button
+              type="button"
+              onClick={() => onChange(rows.filter((_, i) => i !== index))}
+              className="shrink-0 rounded-md px-2 py-1 text-[12px] text-muted transition-colors hover:text-danger"
+              aria-label={`Remove ${field.label} row`}
+            >
+              ×
+            </button>
+          </div>
+        ))}
+        <button
+          type="button"
+          onClick={() =>
+            onChange([...rows, { [first]: "", [second]: "" }])
+          }
+          className="rounded-md border border-line-strong px-2 py-1 text-[12px] text-muted transition-colors hover:text-ink"
+        >
+          + Add row
+        </button>
+      </div>
+    );
+  }
+
   return (
     <input
       id={id}

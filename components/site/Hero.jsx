@@ -24,7 +24,9 @@ export default function Hero({ content }) {
             <span className="label hidden sm:inline-block">
               {content.meta.availabilityNote}
             </span>
-            <span className="label text-accent">Portfolio / 2026</span>
+            <span className="label text-accent">
+              {content.meta.portfolioLabel || "Portfolio / 2026"}
+            </span>
           </div>
         </motion.div>
 
@@ -116,31 +118,22 @@ export default function Hero({ content }) {
         </div>
       </div>
 
-      <div className="mt-16 overflow-hidden border-y border-line py-4 md:mt-24">
-        <div className="flex w-max animate-marquee items-center gap-8 whitespace-nowrap">
-          {[...Array(2)].map((_, dup) => (
-            <div key={dup} className="flex items-center gap-8" aria-hidden={dup === 1}>
-              {[
-                "Laravel",
-                "React",
-                "Next.js",
-                "Node.js",
-                "PHP",
-                "MySQL",
-                "MongoDB",
-                "Tailwind",
-                "AWS",
-                "AI Integration",
-              ].map((tech) => (
-                <span key={`${dup}-${tech}`} className="flex items-center gap-8">
-                  <span className="font-display text-sm uppercase tracking-[0.2em] text-faint">
-                    {tech}
+      <div className="mt-16 md:mt-24">
+        <div className="shell overflow-hidden border-y border-line py-4">
+          <div className="flex w-max animate-marquee items-center gap-8 whitespace-nowrap">
+            {[...Array(2)].map((_, dup) => (
+              <div key={dup} className="flex items-center gap-8" aria-hidden={dup === 1}>
+                {(content.meta.marquee ?? []).map((tech) => (
+                  <span key={`${dup}-${tech}`} className="flex items-center gap-8">
+                    <span className="font-display text-sm uppercase tracking-[0.2em] text-faint">
+                      {tech}
+                    </span>
+                    <span className="h-1 w-1 rounded-full bg-accent opacity-60" />
                   </span>
-                  <span className="h-1 w-1 rounded-full bg-accent opacity-60" />
-                </span>
-              ))}
-            </div>
-          ))}
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

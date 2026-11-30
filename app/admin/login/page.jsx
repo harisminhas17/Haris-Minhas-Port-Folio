@@ -31,12 +31,6 @@ export default async function LoginPage() {
         </div>
 
         <LoginForm />
-
-        <p className="mt-10 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
-          <a href="/" className="transition-colors hover:text-ink">
-            ← Back to site
-          </a>
-        </p>
       </div>
     </main>
   );

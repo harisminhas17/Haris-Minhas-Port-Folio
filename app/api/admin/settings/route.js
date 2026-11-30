@@ -1,5 +1,23 @@
 import { requireSession } from "@/lib/auth/guard";
 import { getSql } from "@/lib/db";
+import { resolveSettings, SETTINGS_KEYS } from "@/lib/admin/settings";
+
+const LIST_KEYS = ["items", "projects", "groups", "logos", "socials"];
+
+function sanitize(body) {
+  const clean = {};
+
+  for (const key of SETTINGS_KEYS) {
+    const section = body[key];
+
+    if (!section || typeof section !== "object" || Array.isArray(section)) continue;
+
+    clean[key] = { ...section };
+    for (const listKey of LIST_KEYS) delete clean[key][listKey];
+  }
+
+  return clean;
+}
 
 export async function GET() {
   const auth = await requireSession();
@@ -12,7 +30,7 @@ export async function GET() {
 
   const rows = await sql`select data, updated_at from site_settings where id = 1`;
   return Response.json({
-    settings: rows[0]?.data ?? {},
+    settings: resolveSettings(rows[0]?.data),
     updatedAt: rows[0]?.updated_at ?? null,
   });
 }
@@ -37,12 +55,17 @@ export async function PUT(request) {
     return Response.json({ error: "Settings must be an object" }, { status: 422 });
   }
 
+  const clean = sanitize(body);
+
   const rows = await sql`
     insert into site_settings (id, data)
-    values (1, ${JSON.stringify(body)}::jsonb)
+    values (1, ${JSON.stringify(clean)}::jsonb)
     on conflict (id) do update set data = excluded.data, updated_at = now()
     returning data, updated_at
   `;
 
-  return Response.json({ settings: rows[0].data, updatedAt: rows[0].updated_at });
+  return Response.json({
+    settings: resolveSettings(rows[0].data),
+    updatedAt: rows[0].updated_at,
+  });
 }

@@ -96,7 +96,7 @@ export default async function AdminOverview() {
                 Settings
               </p>
               <p className="mt-2 font-display text-xl font-medium tracking-tight">
-                Identity, hero, about, contact
+                Copy, headings, buttons
               </p>
             </Link>
           </div>

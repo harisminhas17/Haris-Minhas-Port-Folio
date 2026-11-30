@@ -21,6 +21,8 @@
   --danger: #ff6b6b;
   --grain-opacity: 0.028;
   --shadow-image: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --nav-bg: rgba(10, 11, 12, 0.72);
+  --spotlight: rgba(200, 255, 77, 0.11);
 }
 
 [data-theme="light"] {
@@ -42,6 +44,8 @@
   --danger: #b42318;
   --grain-opacity: 0.02;
   --shadow-image: inset 0 0 0 1px rgba(20, 21, 15, 0.06);
+  --nav-bg: rgba(246, 245, 241, 0.78);
+  --spotlight: rgba(61, 122, 0, 0.09);
 }
 
 @layer base {
@@ -115,6 +119,19 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
+    }
+
+    /* The header morph is a layout signal, not decoration, so it keeps a
+       short transition instead of snapping. */
+    .nav-morph {
+      transition-duration: 400ms !important;
+    }
+
+    /* Freezing this would strand a half-word at the edge, so it keeps a
+       slow, steady drift instead. */
+    .animate-marquee {
+      animation-duration: 120s !important;
+      animation-iteration-count: infinite !important;
     }
   }
 }

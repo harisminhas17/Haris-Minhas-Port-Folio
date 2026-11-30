@@ -48,10 +48,10 @@ export default function Footer({ content }) {
             © {year} {meta.siteName}. All rights reserved.
           </p>
           <a
-            href="/admin"
+            href="#top"
             className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint transition-colors hover:text-accent"
           >
-            Admin
+            Back to top
           </a>
         </div>
       </div>

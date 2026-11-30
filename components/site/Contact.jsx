@@ -5,18 +5,52 @@ import { useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/primitives";
 
+const MESSAGE_MIN = 20;
+const MESSAGE_MAX = 600;
+
+function FieldLabel({ children, required = false }) {
+  return (
+    <span className="flex items-baseline gap-1 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
+      {children}
+      {required && (
+        <span className="text-accent" aria-hidden="true">
+          *
+        </span>
+      )}
+    </span>
+  );
+}
+
 export default function Contact({ content }) {
   const { contact } = content;
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("idle");
+  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    setError("");
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const message = form.message.trim();
+
+    if (message.length < MESSAGE_MIN) {
+      setError(
+        `Please describe your project in at least ${MESSAGE_MIN} characters.`
+      );
+      return;
+    }
+
+    if (message.length > MESSAGE_MAX) {
+      setError(`Please keep it under ${MESSAGE_MAX} characters.`);
+      return;
+    }
+
+    setError("");
     setStatus("loading");
     try {
       const res = await fetch("/api/contact", {
@@ -120,7 +154,10 @@ export default function Contact({ content }) {
                     </p>
                     <button
                       type="button"
-                      onClick={() => setStatus("idle")}
+                      onClick={() => {
+                        setError("");
+                        setStatus("idle");
+                      }}
                       className="mt-6 text-sm text-accent link-wipe"
                     >
                       Send another
@@ -128,11 +165,13 @@ export default function Contact({ content }) {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-8">
+                    <p className="text-[11px] text-faint">
+                      Fields marked with{" "}
+                      <span className="text-accent">*</span> are required.
+                    </p>
                     <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
                       <label className="block">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
-                          Your name
-                        </span>
+                        <FieldLabel required>Your name</FieldLabel>
                         <input
                           type="text"
                           name="name"
@@ -145,9 +184,7 @@ export default function Contact({ content }) {
                         />
                       </label>
                       <label className="block">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
-                          Email
-                        </span>
+                        <FieldLabel required>Email</FieldLabel>
                         <input
                           type="email"
                           name="email"
@@ -161,36 +198,51 @@ export default function Contact({ content }) {
                       </label>
                     </div>
                     <label className="block">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
-                        What are you building
-                      </span>
+                      <FieldLabel required>What are you building</FieldLabel>
                       <textarea
                         name="message"
                         required
+                        minLength={MESSAGE_MIN}
+                        maxLength={MESSAGE_MAX}
                         rows={5}
                         value={form.message}
                         onChange={handleChange}
                         placeholder="A sentence or two about the project."
                         className="field-line mt-2 resize-none"
                       />
+                      <span className="mt-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
+                        <span>
+                          Min {MESSAGE_MIN} · Max {MESSAGE_MAX}
+                        </span>
+                        <span
+                          className={
+                            form.message.length >= MESSAGE_MIN
+                              ? "text-accent"
+                              : ""
+                          }
+                        >
+                          {form.message.length}/{MESSAGE_MAX}
+                        </span>
+                      </span>
                     </label>
 
-                    {status === "error" && (
-                      <p
-                        role="alert"
-                        className="text-sm text-danger"
-                      >
-                        Something went wrong. Email me directly at{" "}
-                        <a href={`mailto:${contact.email}`} className="underline">
-                          {contact.email}
-                        </a>
-                        .
+                    {(error || status === "error") && (
+                      <p role="alert" className="text-sm text-danger">
+                        {error || (
+                          <>
+                            Something went wrong. Email me directly at{" "}
+                            <a href={`mailto:${contact.email}`} className="underline">
+                              {contact.email}
+                            </a>
+                            .
+                          </>
+                        )}
                       </p>
                     )}
 
                     <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                       <p className="max-w-xs font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-faint">
-                        Replies within one business day
+                        {contact.replyNote || "Replies within one business day"}
                       </p>
                       <button
                         type="submit"

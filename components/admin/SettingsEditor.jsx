@@ -20,6 +20,21 @@ const sections = [
       },
       { name: "availabilityNote", label: "Availability note", type: "text" },
       { name: "available", label: "Show availability dot", type: "boolean" },
+      { name: "availableLabel", label: "Availability dot label", type: "text" },
+      { name: "ctaLabel", label: "Header button label", type: "text" },
+      {
+        name: "portfolioLabel",
+        label: "Hero corner label",
+        type: "text",
+        hint: "e.g. Portfolio / 2026",
+      },
+      {
+        name: "marquee",
+        label: "Tech marquee",
+        type: "list",
+        rows: 10,
+        hint: "One per line",
+      },
     ],
   },
   {
@@ -39,6 +54,25 @@ const sections = [
       },
       { name: "phone", label: "Phone", type: "text" },
       { name: "email", label: "Email", type: "text" },
+      {
+        name: "ctaPrimary",
+        label: "Primary button",
+        type: "cta",
+        hint: "Label and link",
+      },
+      {
+        name: "ctaSecondary",
+        label: "Secondary button",
+        type: "cta",
+        hint: "Label and link",
+      },
+      {
+        name: "stats",
+        label: "Hero stats",
+        type: "pairs",
+        columns: ["value", "label"],
+        hint: "One per line: 4+ | Years building",
+      },
     ],
   },
   {
@@ -49,6 +83,13 @@ const sections = [
       { name: "title", label: "Title", type: "text" },
       { name: "paragraphs", label: "Paragraphs", type: "list", hint: "One per line" },
       { name: "pullQuote", label: "Pull quote", type: "textarea", rows: 2 },
+      {
+        name: "facts",
+        label: "Fact strip",
+        type: "pairs",
+        columns: ["label", "value"],
+        hint: "One per line: Based in | Rawalpindi",
+      },
     ],
   },
   {
@@ -62,6 +103,48 @@ const sections = [
       { name: "phone", label: "Phone", type: "text" },
       { name: "whatsapp", label: "WhatsApp number", type: "text" },
       { name: "location", label: "Location", type: "text" },
+      { name: "replyNote", label: "Reply note", type: "text" },
+    ],
+  },
+  {
+    key: "capabilities",
+    label: "Capabilities heading",
+    fields: [
+      { name: "kicker", label: "Kicker", type: "text" },
+      { name: "title", label: "Title", type: "text" },
+    ],
+  },
+  {
+    key: "work",
+    label: "Work heading",
+    fields: [
+      { name: "kicker", label: "Kicker", type: "text" },
+      { name: "title", label: "Title", type: "text" },
+      { name: "intro", label: "Intro", type: "textarea", rows: 3 },
+    ],
+  },
+  {
+    key: "experience",
+    label: "Experience heading",
+    fields: [
+      { name: "kicker", label: "Kicker", type: "text" },
+      { name: "title", label: "Title", type: "text" },
+    ],
+  },
+  {
+    key: "stack",
+    label: "Stack heading",
+    fields: [
+      { name: "kicker", label: "Kicker", type: "text" },
+      { name: "title", label: "Title", type: "text" },
+    ],
+  },
+  {
+    key: "testimonials",
+    label: "Testimonials heading",
+    fields: [
+      { name: "kicker", label: "Kicker", type: "text" },
+      { name: "title", label: "Title", type: "text" },
     ],
   },
 ];
@@ -146,7 +229,7 @@ export default function SettingsEditor() {
             Site settings
           </h1>
           <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
-            Identity, hero, about, contact
+            All site copy and section headings
           </p>
         </div>
         <button

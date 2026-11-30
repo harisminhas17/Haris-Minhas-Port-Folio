@@ -1,3 +1,4 @@
+import CursorGlow from "@/components/site/CursorGlow";
 import Navbar from "@/components/site/Navbar";
 import Hero from "@/components/site/Hero";
 import About from "@/components/site/About";
@@ -18,6 +19,7 @@ export default async function Home() {
 
   return (
     <main className="relative">
+      <CursorGlow />
       <Navbar content={content} />
       <Hero content={content} />
       <About content={content} />
