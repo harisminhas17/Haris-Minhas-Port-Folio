@@ -32,5 +32,10 @@
     "postcss": "^8.4.21",
     "tailwindcss": "^3.2.6"
   },
-  "packageManager": "pnpm@12.21.0"
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "react-vertical-timeline-component"
+    ]
+  },
+  "packageManager": "pnpm@10.18.0"
 }
